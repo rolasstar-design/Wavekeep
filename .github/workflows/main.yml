@@ -22,15 +22,15 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Install dependencies
-        working-directory: Wavekeep/deezy
+        working-directory: deezy
         run: bun install --frozen-lockfile
 
       - name: Build Tauri app
-        working-directory: Wavekeep/deezy
+        working-directory: deezy
         run: bun run tauri build
 
       - name: Upload DMG artifact
         uses: actions/upload-artifact@v4
         with:
           name: Wavekeep-macOS-DMG
-          path: Wavekeep/deezy/src-tauri/target/release/bundle/dmg/*.dmg
+          path: deezy/src-tauri/target/release/bundle/dmg/*.dmg
