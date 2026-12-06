@@ -1,0 +1,36 @@
+name: Build Wavekeep macOS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies
+        working-directory: Wavekeep/deezy
+        run: bun install --frozen-lockfile
+
+      - name: Build Tauri app
+        working-directory: Wavekeep/deezy
+        run: bun run tauri build
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wavekeep-macOS-DMG
+          path: Wavekeep/deezy/src-tauri/target/release/bundle/dmg/*.dmg
